@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="style.css">
+<title>Checkout Inteligente - Console</title>
+</head>
+<body>
+
+<div class="container">
+
+<h2>🛒 Checkout Inteligente 💰</h2>
+
+<label>Preço:
+    <input type="text" id="inputPreco" value="125.50">
+</label>
+
+<label>Quantidade:
+    <input type="text" id="inputQtd" value="3">
+</label>
+
+<label>Cupom de Desconto:
+    <select id="inputCupom">
+        <option value="true">Sim</option>
+        <option value="false">Não</option>
+    </select>
+</label>
+
+<button onclick="processarCompra()">💳 Calcular Total</button>
+
+</div>
+
+<script>
+function processarCompra() {
+    console.log("🚀 Iniciando processamento...");
+
+    let precoStr = document.getElementById("inputPreco").value;
+    let qtdStr = document.getElementById("inputQtd").value;
+    let cupomStr = document.getElementById("inputCupom").value;
+
+    // Linhas onde acontece o parseFloat e o parseInt.
+    let preco = parseFloat(precoStr);
+    let qtd = parseInt(qtdStr);
+    let cupom = cupomStr === "true";
+
+    console.log(`💵 Casting de Preço: ${typeof preco} (${preco})`);
+    console.log(`📦 Casting de Qtd: ${typeof qtd} (${qtd})`);
+    console.log(`🏷️ Casting de Cupom: ${typeof cupom} (${cupom})`);
+    console.log("----------------------------------");
+
+    if (isNaN(preco) || isNaN(qtd)) {
+        console.error("❌ Erro: Preço ou quantidade inválidos!");
+        return;
+    }
+
+    let subtotal = preco * qtd;
+
+    if (cupom) {
+        subtotal *= 0.9;
+        console.log("🎟️ Cupom aplicado! 10% de desconto.");
+    }
+
+    let totalFormatado = "R$ " + subtotal.toFixed(2);
+
+    console.log(`✅ TOTAL FINAL: ${totalFormatado}`);
+    console.log("===================================");
+}
+</script>
+
+</body>
+</html>
